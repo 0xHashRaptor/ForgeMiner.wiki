@@ -4,7 +4,7 @@ Guides and references for [ForgeMiner](https://github.com/0xHashRaptor/ForgeMine
 
 ## Guides
 
-- **[CMP hardware unlock](CMP-unlock)** — one-command unlock for CMP 50HX and CMP 90HX on Linux (English).
+- **[CMP hardware unlock](CMP-unlock)** — one-command unlock for CMP 40HX/50HX/70HX/90HX on Linux, any kernel (English).
 - **[CMP аппаратный разлок](CMP-unlock-RU)** — та же инструкция по-русски.
 
 ## Elsewhere
