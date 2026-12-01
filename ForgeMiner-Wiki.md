@@ -4,7 +4,7 @@ Guides and references for [ForgeMiner](https://github.com/0xHashRaptor/ForgeMine
 
 ## Guides
 
-- **[CMP hardware unlock](CMP-unlock)** — CMP 50HX / 70HX / 90HX: `sudo forge --cmp-unlock-v2` unlocks every CMP card of the rig in one boot on the NVIDIA driver you already have (2.1.3+); the driver-module route `--cmp-install` for CMP 40HX–90HX is there too. Linux / HiveOS (English).
+- **[CMP hardware unlock](CMP-unlock)** — CMP 50HX / 70HX / 90HX: `sudo forge --cmp-unlock-v2` unlocks all of them on the rig in one boot on the NVIDIA driver you already have (2.1.3+); the driver-module route `--cmp-install` for CMP 40HX–90HX is there too. Linux / HiveOS (English).
 - **[CMP аппаратный разлок](CMP-unlock-RU)** — та же инструкция по-русски.
 
 ## Elsewhere

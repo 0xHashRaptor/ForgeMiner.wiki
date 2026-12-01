@@ -1,6 +1,6 @@
 # CMP hardware unlock — CMP 40HX, 50HX, 70HX and 90HX
 
-> **TL;DR** — since 2.1.3: run `sudo forge --cmp-unlock-v2` once from the rig's console and let it reboot. Every CMP 50HX, 70HX and 90HX on the rig comes up at full speed, on the NVIDIA driver the rig already has. The older driver-module route (`--cmp-install`) is still there for rigs that cannot use it.
+> **TL;DR** — since 2.1.3: run `sudo forge --cmp-unlock-v2` once from the rig's console and let it reboot. Every CMP 50HX, 70HX and 90HX on the rig comes up at full speed, on the NVIDIA driver the rig already has. The older driver-module route (`--cmp-install`) is still there for rigs that cannot use it — and for the CMP 40HX.
 
 CMP 40HX, 50HX, 70HX and 90HX ship with a hardware throttle that keeps their hashrate at a small fraction of what the chip can actually do. ForgeMiner removes it itself — no reflashing, nothing written to the card.
 
@@ -36,14 +36,14 @@ CMP 40HX, 50HX, 70HX and 90HX ship with a hardware throttle that keeps their has
 
 | | **`--cmp-unlock-v2`** (2.1.3+, recommended) | **`--cmp-install`** (driver module) |
 |---|---|---|
-| **Cards** | CMP 50HX, 70HX, 90HX — all of them on the rig in one boot (CMP 40HX takes the same path; not yet confirmed on a card) | CMP 40HX, 50HX, 70HX, 90HX |
+| **Cards** | CMP 50HX, 70HX, 90HX — all of them on the rig in one boot (CMP 40HX is not covered yet — use `--cmp-install`) | CMP 40HX, 50HX, 70HX, 90HX |
 | **NVIDIA driver** | The one the rig already has — nothing to install | Exactly `610.43.03` (`--cmp-driver` gets it) |
 | **GTX 10-series (Pascal) in the same rig** | Keeps working | Stops working — the 610.43.03 module build does not drive Pascal |
 | **How you run it** | Once, from the rig's console | Once, or left in the flight sheet for good |
 | **Needs** | UEFI boot with Secure Boot off; internet on the first run (about 80 MB of NVIDIA's own files) | Kernel headers and build tools for the running kernel |
 | **Undo** | `--cmp-unlock-v2-rollback` | `--cmp-rollback` |
 
-Use **`--cmp-unlock-v2`** unless the rig cannot boot in UEFI mode or Secure Boot cannot be turned off — then use `--cmp-install`. Use one route per rig, not both.
+Use **`--cmp-unlock-v2`** unless the rig has a CMP 40HX, cannot boot in UEFI mode or Secure Boot cannot be turned off — then use `--cmp-install`. Use one route per rig, not both.
 
 ---
 
@@ -58,7 +58,8 @@ Use **`--cmp-unlock-v2`** unless the rig cannot boot in UEFI mode or Secure Boot
 | **Secure Boot** | **Off** in the BIOS |
 | **NVIDIA driver** | Any — the one already installed stays as it is |
 | **Root** | Yes |
-| **Cards unlocked** | CMP 50HX (`10de:1e09`), CMP 70HX (`10de:248a`), CMP 90HX (`10de:220d`); CMP 40HX (`10de:1f0b`) takes the same path but is not yet confirmed on a card |
+| **Cards unlocked** | CMP 50HX (`10de:1e09`), CMP 70HX (`10de:248a`), CMP 90HX (`10de:220d`) |
+| **Not covered** | CMP 40HX (`10de:1f0b`) — not yet; use [Route 2](#route-2----cmp-install-driver-module) for it |
 | **Cards never touched** | CMP 30HX (`10de:2189`), CMP 170HX, and every non-CMP card of the rig — they keep working on the installed driver |
 | **Internet** | On the first run only: about 80 MB of NVIDIA's own driver files, from the ForgeMiner mirror on GitHub or straight from NVIDIA, checked by SHA-256 and kept for the next time |
 
@@ -70,7 +71,7 @@ Run it once from the rig's console (SSH or the HiveOS shell):
 sudo forge --cmp-unlock-v2
 ```
 
-Forge checks the rig, gets NVIDIA's files on the first run, installs the unlock and reboots after a 10-second countdown (Ctrl+C cancels the reboot). From that boot on, every supported CMP card of the rig comes up unlocked — on every boot, until you roll it back.
+Forge checks the rig, gets NVIDIA's files on the first run, installs the unlock and reboots after a 10-second countdown (Ctrl+C cancels the reboot). From that boot on, every CMP 50HX, 70HX and 90HX of the rig comes up unlocked — on every boot, until you roll it back.
 
 Typical output:
 ```
